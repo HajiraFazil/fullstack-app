@@ -7,7 +7,6 @@ on:
       - main
 
 jobs:
-
   build-and-push:
     runs-on: ubuntu-latest
 
@@ -48,26 +47,29 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
           envs: MONGO_URI
           script: |
-            sudo docker network create todoapp-network || true
+            echo "Connected to EC2 successfully"
+
             sudo docker pull hajaraf9/fullstack-app-backend:latest
             sudo docker pull hajaraf9/fullstack-app-frontend:latest
 
-            sudo docker rm -f todoapp-backendcontainer
-            sudo docker rm -f todoapp-frontendcontainer
+            sudo docker rm -f fullstack-backend || true
+            sudo docker rm -f fullstack-frontend || true
 
             sudo docker run -d \
-              --name todoapp-backendcontainer \
-              --network todoapp-network \
-              -p 5001:5000 \
+              --name fullstack-backend \
+              --network hajara \
+              -p 5000:5000 \
               -e MONGO_URI="$MONGO_URI" \
               hajaraf9/fullstack-app-backend:latest
 
             sudo docker run -d \
-              --name todoapp-frontendcontainer \
-              --network todoapp-network \
-              -p 80:80 \
+              --name fullstack-frontend \
+              --network hajara \
+              -p 80:3000 \
               hajaraf9/fullstack-app-frontend:latest
 
             sudo docker ps
+
