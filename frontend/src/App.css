@@ -1,0 +1,269 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #17152d,
+    #30265e,
+    #51418b
+  );
+  padding: 50px 20px;
+}
+
+.dashboard {
+  max-width: 750px;
+  margin: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #c4bddf;
+  font-size: 15px;
+}
+
+.tag {
+  background: #7656e8;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.12);
+  padding: 22px;
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.stat-card h3 {
+  color: #c4bddf;
+  font-size: 12px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.stat-card h2 {
+  font-size: 30px;
+}
+
+.task-container {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.task-container h2 {
+  color: #292541;
+  font-size: 22px;
+}
+
+.subtitle {
+  color: #88849a;
+  margin-top: 8px;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.input-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.input-section input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #ddd9eb;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: #f7f6fb;
+}
+
+.input-section input:focus {
+  border-color: #7656e8;
+  box-shadow: 0 0 0 3px rgba(118,86,232,0.1);
+}
+
+.input-section button {
+  background: linear-gradient(
+    135deg,
+    #7656e8,
+    #5140bb
+  );
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.input-section button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(118,86,232,0.3);
+}
+
+.task-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.task-heading span {
+  background: #eee9ff;
+  color: #7656e8;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f6fb;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: 0.3s;
+}
+
+.task:hover {
+  background: #eeeaff;
+  transform: translateX(4px);
+}
+
+.task-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #292541;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.task-icon {
+  background: #e5ddff;
+  color: #7656e8;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+.delete-btn {
+  background: #ffe8ec;
+  color: #e34e68;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  background: #e34e68;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: #88849a;
+}
+
+.empty-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.empty h3 {
+  color: #292541;
+  margin-bottom: 8px;
+}
+
+.empty p {
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #c4bddf;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 25px 12px;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 8px;
+  }
+
+  .task-container {
+    padding: 22px 15px;
+  }
+
+  .input-section {
+    flex-direction: column;
+  }
+
+  .input-section button {
+    width: 100%;
+  }
+
+  .task {
+    gap: 8px;
+  }
+}
