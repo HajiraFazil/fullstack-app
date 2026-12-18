@@ -50,7 +50,7 @@ jobs:
           port: 22
           envs: MONGO_URI
           script: |
-            echo "Connected to EC2 successfully"
+            set -e
 
             sudo docker pull hajaraf9/fullstack-app-backend:latest
             sudo docker pull hajaraf9/fullstack-app-frontend:latest
@@ -72,4 +72,3 @@ jobs:
               hajaraf9/fullstack-app-frontend:latest
 
             sudo docker ps
-
